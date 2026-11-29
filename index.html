@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#efe6d4">
+  <meta name="description" content="Travel English GO：給台灣出發的英文初學者，練旅行情境、聽力、口說與單字。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Travel EN GO">
+  <title>Travel English GO</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/app.css">
+  <script>
+    try {
+      var raw = JSON.parse(localStorage.getItem("teg-progress-v1") || "{}");
+      var theme = raw.settings && raw.settings.theme;
+      document.documentElement.setAttribute("data-theme", theme === "light" || theme === "dark" || theme === "system" ? theme : "system");
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "system");
+    }
+  </script>
+</head>
+<body>
+  <div id="app" class="app">
+    <div id="net" class="offline" hidden>目前離線，仍可練習。進度存在這台裝置。</div>
+    <header id="top" class="topbar"></header>
+    <main id="view"></main>
+    <nav id="tabbar" class="tabbar" aria-label="主要功能"></nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./js/engine.js"></script>
+  <script src="./js/data-scenarios.js"></script>
+  <script src="./js/data-vocab.js"></script>
+  <script src="./js/data-extra.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
